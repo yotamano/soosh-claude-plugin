@@ -1,0 +1,15 @@
+{
+  "name": "soosh",
+  "version": "0.16.4",
+  "description": "Create, edit and organize images and video with your AI agent.",
+  "icon": "./assets/icon.png",
+  "author": {
+    "name": "Yotam Mano",
+    "email": "mano.yotam@gmail.com"
+  },
+  "homepage": "https://soosh.soosh-cloud.workers.dev/",
+  "supportUrl": "https://soosh.soosh-cloud.workers.dev/support",
+  "privacyPolicyUrl": "https://soosh.soosh-cloud.workers.dev/privacy",
+  "license": "SEE LICENSE IN LICENSE",
+  "termsOfServiceUrl": "https://soosh.soosh-cloud.workers.dev/terms"
+}

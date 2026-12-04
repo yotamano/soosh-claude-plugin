@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "soosh": {
+      "type": "http",
+      "url": "https://soosh.soosh-cloud.workers.dev/mcp"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "soosh",
+  "owner": {
+    "name": "Yotam Mano"
+  },
+  "description": "Soosh creative tools and skills for Claude.",
+  "plugins": [
+    {
+      "name": "soosh",
+      "source": "./soosh",
+      "description": "Create, edit and organize images and short videos with Soosh."
+    }
+  ]
+}
