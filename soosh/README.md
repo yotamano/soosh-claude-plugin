@@ -15,11 +15,13 @@ In Claude Code:
 
 Complete the Soosh OAuth sign-in when prompted. New accounts start with zero available funds; generation requires enabled models and sufficient allowance. This package contains no credentials or prepaid credit.
 
-Try: “Use my saved reference image to create a short Seedance video.”
+Try attaching an image and asking: “Use this image as a reference for a short Seedance video.”
 
 ## Reference files
 
-Claude Code can transfer a real local file when its file and network permissions allow it. In web chat, attaching an image does not necessarily expose the original file to a custom MCP connector. This marketplace does not unlock Claude’s directory-gated native file-transfer beta. When native transfer is unavailable, use a saved Soosh asset, a direct HTTPS file URL, or Soosh’s upload picker. The plugin never reconstructs or substitutes an inaccessible reference.
+When Claude can access the attached original in its file workspace and make HTTP requests, it transfers that file directly to Soosh, verifies the saved original, and continues the requested edit. This path has been tested in Claude web chat. Routine uploads are saved privately in My creations without asking you to choose a project.
+
+Availability depends on the Claude client and enabled file/network tools. This marketplace does not unlock Claude’s directory-gated native file-transfer beta. If the original is inaccessible, Soosh provides an upload picker with paste and drag-and-drop support. The plugin never reconstructs or substitutes an inaccessible reference.
 
 ## Data and access
 

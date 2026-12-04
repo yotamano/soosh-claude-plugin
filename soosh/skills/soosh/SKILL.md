@@ -5,7 +5,7 @@ description: Create or edit images and short videos with Soosh, reuse saved refe
 
 Use the live MCP instructions and tool schemas as authoritative.
 
-For new unrelated generation, omit project_id when the live schema allows it; Soosh chooses the default project. For follow-ups, reuse the result’s project or saved assets. Create a named project only when the user requests or approves it; do not interrupt routine generation to ask for a project.
+Do not interrupt routine uploads or generation to ask about projects. Omit project_id to use private My creations; follow-ups use the saved reference’s project. Create a named project only when the user requests it.
 
 Generate returns its own live card. The loader becomes the result; batches use one horizontal strip. Do not call show_results/show_jobs after generation or poll repeatedly. Use get_jobs silently only for requested status or dependent work. Use show_results only to browse existing work when asked.
 
@@ -17,13 +17,10 @@ Save approved direction with save_context and use get_project_context to resume.
 
 Switch accounts by reconnecting the existing host connector and choosing Use a different account on Soosh. Never reinstall or offer invitation codes. Admin tools are owner-only and require explicit requests.
 
-## Attached reference images
+## Attached references
 
-Preserve the actual uploaded original. Seeing an image in the conversation does not mean its bytes are available to an MCP tool.
+Treat importing the attachment and the requested edit as one workflow. In ChatGPT, pass the real attachment ID through the host-exposed file input for import_file action=attachment; let the host resolve it to a downloadable file. Never invent the file object or URL. In Claude, if the original is available in the file workspace, use import_file action=upload, transfer the raw bytes with the returned upload URL/headers, and verify status and checksum. Omit project_id for routine imports. Only use the picker when neither host file transfer nor original binary transfer is available. Never upload zero bytes, turn file bytes into chat text/base64, or recreate the image.
 
-- Use a native attachment input only when the host supplies the real file object supported by the live tool schema. Never invent a file ID, URL, local path, or file bytes.
-- In Claude Code or another environment with file access and outbound HTTP, inspect the actual file to obtain its byte size and MIME type. Use import_file’s upload action to request a scoped upload ticket, send the original bytes using the ticket’s specified method and authorization, then check status. Keep ticket credentials out of chat and logs. Do not submit zero as a placeholder size.
-- A directly accessible HTTPS file URL may use the URL import action. A chat attachment ID or local filesystem path is not a public URL.
-- If the host cannot supply the file or transfer its bytes, use the Soosh upload picker once and explain the host limitation briefly. Installing this marketplace does not grant native Claude web attachment transfer.
+Use only the completed saved asset as the reference. Never insert web-search images or decorative substitutes into upload confirmations. The Soosh result card is the preview; when an import has no card, acknowledge it in plain text. A successful save does not claim a generation has happened.
 
-Continue the requested edit or animation only after import confirms a completed saved asset. Use that asset as the reference and the model’s supported reference role. Verify original byte count and checksum when available. Never substitute a search result, redraw the reference, or run a paid generation to resize it. Soosh prepares supported model-specific working copies behind the scenes. Do not claim an upload succeeded from a thumbnail alone.
+Marketplace installation supplies skills and the connector; it does not grant native Claude file-transfer approval. Direct binary transfer requires actual file-workspace and outbound HTTP access in that session. Never publish a private file elsewhere just to get a public URL. Keep scoped upload credentials out of chat and logs.
