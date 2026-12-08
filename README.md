@@ -19,7 +19,7 @@ Try attaching an image and asking: “Use this image as a reference for a short 
 
 ## Reference files
 
-When Claude can access the attached original in its file workspace and make HTTP requests, it transfers that file directly to Soosh, verifies the saved original, and continues the requested edit. This path has been tested in Claude web chat. Routine uploads are saved privately in My creations without asking you to choose a project.
+When Claude can access the attached original in its file workspace and make HTTP requests, it transfers that file directly to Soosh, verifies the saved original, and continues the requested edit. This path has been tested in Claude web chat. Routine uploads are saved privately in (No project) without asking you to choose a project.
 
 Availability depends on the Claude client and enabled file/network tools. This marketplace does not unlock Claude’s directory-gated native file-transfer beta. If the original is inaccessible, Soosh provides an upload picker with paste and drag-and-drop support. The plugin never reconstructs or substitutes an inaccessible reference.
 
